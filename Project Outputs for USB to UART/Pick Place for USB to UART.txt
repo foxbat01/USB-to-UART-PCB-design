@@ -1,0 +1,23 @@
+Altium Designer Pick and Place Locations
+C:\Users\Public\Documents\Altium\USB to UART\Project Outputs for USB to UART\Pick Place for USB to UART.txt
+
+========================================================================================================================
+File Design Information:
+
+Date:       14/09/24
+Time:       16:26
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+Designator Comment             Layer    Footprint                 Center-X(mil) Center-Y(mil) Rotation Description                                                                              
+U1         CP2102-GMR          TopLayer SLAB-QFN-28-3125x3125TP_M 1010.630      322.441       0        "Single-Chip USB to URAT Bridge, 3.3 V, -40 to 85 degC, 28-Pin QFN, RoHS, Tape and Reel" 
+P2         61300511021         TopLayer 61300511021               1337.725      312.500       90       ""                                                                                       
+P1         629004113921        TopLayer 629004113921              135.316       312.499       270      ""                                                                                       
+D3         UCLAMP3601P.TNT     TopLayer FP-SLP1006P2-MFG          280.000       367.611       270      "TVS DIODE 33VWM 60VC SLP1006P2"                                                         
+D2         UCLAMP3601P.TNT     TopLayer FP-SLP1006P2-MFG          280.000       256.070       90       "TVS DIODE 33VWM 60VC SLP1006P2"                                                         
+D1         UCLAMP3601P.TNT     TopLayer FP-SLP1006P2-MFG          265.000       156.732       90       "TVS DIODE 33VWM 60VC SLP1006P2"                                                         
+C4         C0402C104K8PACTU    TopLayer FP-C0402-BB-MFG           935.000       90.000        180      "CAP CER 0.1UF 10V X5R 0402"                                                             
+C3         GRM155R61A105KE15D  TopLayer FP-GRM15-0_1-MFG          935.000       155.000       180      "CAP CER 1UF 10V X5R 0402"                                                               
+C2         C1005X5R1A475K050BC TopLayer FP-C1005-050-0_15-MFG     706.457       215.000       270      "CAP CER 4.7UF 10V X5R 0402"                                                             
+C1         C1005X5R1A475K050BC TopLayer FP-C1005-050-0_15-MFG     776.457       215.000       270      "CAP CER 4.7UF 10V X5R 0402"                                                             

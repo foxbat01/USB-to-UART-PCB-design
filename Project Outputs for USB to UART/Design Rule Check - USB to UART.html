@@ -1,0 +1,517 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://D:\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9/14/2024</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">4:24:39 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc">C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">59</td></tr>
+</table>
+</td>
+</table><a name="ID2KDGJCDC2C54ONKDEZM2S0RDNO314BBJRJ0D3SLDUKJUGUY2FM2H"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTUK1BKFKABD0K4Z3GQVR42NBLL3AECPT3HZE24NCKUAWYCNSDUUM">Clearance Constraint (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCWUFTP1YAOIPHHHBVKP1AYDQKCJBE0APFQVYDYIEURPNKSCAGPTN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNKUE3QYIO5OFK23EDRB32RUF1HCME3FTP1VXZFOXLEU3NDDVTA1F">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFCKWUE0ITFRFKGR1ZODXGFWEAHCOWT0EQL5PJEJ2Y5K4GYLO2MTM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZ02VEHPGJRLFDLUM3FMUFP1VBOXD3J5XQ3HIWEJLJL3BCGTEDXQK">Width Constraint (Min=5mil) (Max=50mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4CELLZRBQCMNB3KS25ZPUED3JXT23YIYCIZ45NNYVMV3EPZMDWG">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJKL0EDD03C44H0FQV4QBWKRYW52RQJTVXFMXIBLKWAJLGEERFBK">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCVRC15NO0OXXOQCX1WB4RRYGLD1YOTVCYCIBDLOUIG2WXIBHFRNN">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDC3N0GWZJD3RLPJZNEY2E0YZTDGV4CRWNKW2LYCK0OVI0AM02UAB">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXSOTSKNL20F4BIP0I0FPNW4AOGHWU5FAXXY3AEOPIT0KKMFO2O1G">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">53</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTX15VRPW04GBILMJBDYMNZEKXOIQ3ECV1YOYEFIQPZFN3GPDLJGD">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGLGOLUAUTENCOD0ASFHRS1OHWDUOS2K2ETXOFKEXDE55ZLBERMGI">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1KBOQWCXKPKQHCYFRFSDFIBDIDJHWF5K3REPQYFB3GJQK5KQOVFP">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBF51ZJGCDBNSKJV0HIVS15B4LPIB2YDMMZXNTEN0CWKLWVSKV11N">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">59</td>
+</tr>
+</table><br><a name="IDNKUE3QYIO5OFK23EDRB32RUF1HCME3FTP1VXZFOXLEU3NDDVTA1F"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1005mil|Location1.Y=1019.392mil|Location2.Y=1654.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1005mil|Location1.Y=1019.392mil|Location2.Y=1654.392mil|Absolute=True">Un-Routed Net Constraint: Track (0mil,0mil)(0mil,625mil) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=2505mil|Location1.Y=1019.392mil|Location2.Y=1029.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=2505mil|Location1.Y=1019.392mil|Location2.Y=1029.392mil|Absolute=True">Un-Routed Net Constraint: Track (0mil,0mil)(1500.001mil,0mil) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=2505mil|Location1.Y=1644.392mil|Location2.Y=1654.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=2505mil|Location1.Y=1644.392mil|Location2.Y=1654.392mil|Absolute=True">Un-Routed Net Constraint: Track (0mil,625mil)(1500.001mil,625mil) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2495mil|Location2.X=2505mil|Location1.Y=1019.392mil|Location2.Y=1654.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2495mil|Location2.X=2505mil|Location1.Y=1019.392mil|Location2.Y=1654.392mil|Absolute=True">Un-Routed Net Constraint: Track (1500.001mil,0mil)(1500.001mil,625mil) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDXSOTSKNL20F4BIP0I0FPNW4AOGHWU5FAXXY3AEOPIT0KKMFO2O1G"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1096.061mil|Location2.X=1107.311mil|Location1.Y=1482.365mil|Location2.Y=1493.615mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1096.061mil|Location2.X=1107.311mil|Location1.Y=1482.365mil|Location2.Y=1493.615mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.324mil &lt; 10mil) Between Pad P1-Shell(89.056mil,401.082mil) on Multi-Layer And Via (105mil,480mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [9.324mil] / [Bottom Solder] Mask Sliver [9.324mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1390.42mil|Location2.Y=1401.67mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1390.42mil|Location2.Y=1401.67mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-1(913.189mil,381.496mil) on Top Layer And Pad U1-2(913.189mil,361.811mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1400.262mil|Location2.Y=1411.512mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1400.262mil|Location2.Y=1411.512mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-1(913.189mil,381.496mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.162mil|Location2.X=2006.412mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.162mil|Location2.X=2006.412mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-11(1010.63mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1985.319mil|Location2.X=1996.569mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1985.319mil|Location2.X=1996.569mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1975.477mil|Location2.X=1986.727mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1975.477mil|Location2.X=1986.727mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2014.847mil|Location2.X=2026.097mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2014.847mil|Location2.X=2026.097mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-11(1010.63mil,225mil) on Top Layer And Pad U1-12(1030.315mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2005.004mil|Location2.X=2016.254mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2005.004mil|Location2.X=2016.254mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-11(1010.63mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2034.532mil|Location2.X=2045.782mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2034.532mil|Location2.X=2045.782mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-12(1030.315mil,225mil) on Top Layer And Pad U1-13(1050mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.689mil|Location2.X=2035.939mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.689mil|Location2.X=2035.939mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-12(1030.315mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2054.217mil|Location2.X=2065.467mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2054.217mil|Location2.X=2065.467mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-13(1050mil,225mil) on Top Layer And Pad U1-14(1069.685mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2044.374mil|Location2.X=2055.624mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2044.374mil|Location2.X=2055.624mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-13(1050mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2064.06mil|Location2.X=2075.31mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2064.06mil|Location2.X=2075.31mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-14(1069.685mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1291.994mil|Location2.Y=1303.244mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1291.994mil|Location2.Y=1303.244mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-15(1108.071mil,263.386mil) on Top Layer And Pad U1-16(1108.071mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1282.152mil|Location2.Y=1293.402mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1282.152mil|Location2.Y=1293.402mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-15(1108.071mil,263.386mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1311.679mil|Location2.Y=1322.929mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1311.679mil|Location2.Y=1322.929mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-16(1108.071mil,283.071mil) on Top Layer And Pad U1-17(1108.071mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1301.837mil|Location2.Y=1313.087mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1301.837mil|Location2.Y=1313.087mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-16(1108.071mil,283.071mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1331.364mil|Location2.Y=1342.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1331.364mil|Location2.Y=1342.614mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-17(1108.071mil,302.756mil) on Top Layer And Pad U1-18(1108.071mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1321.522mil|Location2.Y=1332.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1321.522mil|Location2.Y=1332.772mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-17(1108.071mil,302.756mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1351.05mil|Location2.Y=1362.3mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1351.05mil|Location2.Y=1362.3mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-18(1108.071mil,322.441mil) on Top Layer And Pad U1-19(1108.071mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1341.207mil|Location2.Y=1352.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1341.207mil|Location2.Y=1352.457mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-18(1108.071mil,322.441mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1370.735mil|Location2.Y=1381.985mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1370.735mil|Location2.Y=1381.985mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-19(1108.071mil,342.126mil) on Top Layer And Pad U1-20(1108.071mil,361.811mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1360.892mil|Location2.Y=1372.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1360.892mil|Location2.Y=1372.142mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-19(1108.071mil,342.126mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1380.577mil|Location2.Y=1391.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1380.577mil|Location2.Y=1391.827mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-2(913.189mil,361.811mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1370.735mil|Location2.Y=1381.985mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1370.735mil|Location2.Y=1381.985mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-2(913.189mil,361.811mil) on Top Layer And Pad U1-3(913.189mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1390.42mil|Location2.Y=1401.67mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2117.209mil|Location2.X=2128.459mil|Location1.Y=1390.42mil|Location2.Y=1401.67mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-20(1108.071mil,361.811mil) on Top Layer And Pad U1-21(1108.071mil,381.496mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1380.577mil|Location2.Y=1391.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1380.577mil|Location2.Y=1391.827mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-20(1108.071mil,361.811mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1400.262mil|Location2.Y=1411.512mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2075.182mil|Location2.X=2086.432mil|Location1.Y=1400.262mil|Location2.Y=1411.512mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-21(1108.071mil,381.496mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2054.217mil|Location2.X=2065.467mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2054.217mil|Location2.X=2065.467mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-22(1069.685mil,419.882mil) on Top Layer And Pad U1-23(1050mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2064.06mil|Location2.X=2075.31mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2064.06mil|Location2.X=2075.31mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-22(1069.685mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2034.532mil|Location2.X=2045.782mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2034.532mil|Location2.X=2045.782mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-23(1050mil,419.882mil) on Top Layer And Pad U1-24(1030.315mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2044.374mil|Location2.X=2055.624mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2044.374mil|Location2.X=2055.624mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-23(1050mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2014.847mil|Location2.X=2026.097mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2014.847mil|Location2.X=2026.097mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-24(1030.315mil,419.882mil) on Top Layer And Pad U1-25(1010.63mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.689mil|Location2.X=2035.939mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2024.689mil|Location2.X=2035.939mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-24(1030.315mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.162mil|Location2.X=2006.412mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1995.162mil|Location2.X=2006.412mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-25(1010.63mil,419.882mil) on Top Layer And Pad U1-26(990.945mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2005.004mil|Location2.X=2016.254mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2005.004mil|Location2.X=2016.254mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-25(1010.63mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1975.477mil|Location2.X=1986.727mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1975.477mil|Location2.X=1986.727mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-26(990.945mil,419.882mil) on Top Layer And Pad U1-27(971.26mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1985.319mil|Location2.X=1996.569mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1985.319mil|Location2.X=1996.569mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-26(990.945mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1955.792mil|Location2.X=1967.042mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1955.792mil|Location2.X=1967.042mil|Location1.Y=1423.884mil|Location2.Y=1435.134mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-27(971.26mil,419.882mil) on Top Layer And Pad U1-28(951.575mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1965.634mil|Location2.X=1976.884mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1965.634mil|Location2.X=1976.884mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-27(971.26mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.949mil|Location2.X=1957.199mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.949mil|Location2.X=1957.199mil|Location1.Y=1411.384mil|Location2.Y=1422.634mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-28(951.575mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1360.892mil|Location2.Y=1372.142mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1360.892mil|Location2.Y=1372.142mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-3(913.189mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1341.207mil|Location2.Y=1352.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1341.207mil|Location2.Y=1352.457mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-4(913.189mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1321.522mil|Location2.Y=1332.772mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1321.522mil|Location2.Y=1332.772mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-5(913.189mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1301.837mil|Location2.Y=1313.087mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1301.837mil|Location2.Y=1313.087mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-6(913.189mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1282.152mil|Location2.Y=1293.402mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1934.827mil|Location2.X=1946.077mil|Location1.Y=1282.152mil|Location2.Y=1293.402mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-7(913.189mil,263.386mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.949mil|Location2.X=1957.199mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1945.949mil|Location2.X=1957.199mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-8(951.575mil,225mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1965.634mil|Location2.X=1976.884mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1965.634mil|Location2.X=1976.884mil|Location1.Y=1271.03mil|Location2.Y=1282.28mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.126mil &lt; 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1351.05mil|Location2.Y=1362.3mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1351.05mil|Location2.Y=1362.3mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-3(913.189mil,342.126mil) on Top Layer And Pad U1-4(913.189mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1331.364mil|Location2.Y=1342.614mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1331.364mil|Location2.Y=1342.614mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-4(913.189mil,322.441mil) on Top Layer And Pad U1-5(913.189mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1311.679mil|Location2.Y=1322.929mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1311.679mil|Location2.Y=1322.929mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-5(913.189mil,302.756mil) on Top Layer And Pad U1-6(913.189mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1291.994mil|Location2.Y=1303.244mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1922.327mil|Location2.X=1933.577mil|Location1.Y=1291.994mil|Location2.Y=1303.244mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-6(913.189mil,283.071mil) on Top Layer And Pad U1-7(913.189mil,263.386mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1955.792mil|Location2.X=1967.042mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1955.792mil|Location2.X=1967.042mil|Location1.Y=1229.002mil|Location2.Y=1240.252mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad U1-8(951.575mil,225mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDTX15VRPW04GBILMJBDYMNZEKXOIQ3ECV1YOYEFIQPZFN3GPDLJGD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1144.453mil|Location2.X=1155.703mil|Location1.Y=1162.958mil|Location2.Y=1174.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1144.453mil|Location2.X=1155.703mil|Location1.Y=1162.958mil|Location2.Y=1174.208mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.843mil &lt; 10mil) Between Pad P1-1(181.576mil,174.704mil) on Top Layer And Track (150.079mil,113.68mil)(150.079mil,135.334mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.843mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1144.453mil|Location2.X=1155.703mil|Location1.Y=1499.573mil|Location2.Y=1510.823mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1144.453mil|Location2.X=1155.703mil|Location1.Y=1499.573mil|Location2.Y=1510.823mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.844mil &lt; 10mil) Between Pad P1-4(181.576mil,450.295mil) on Top Layer And Track (150.079mil,489.666mil)(150.079mil,511.319mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.844mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

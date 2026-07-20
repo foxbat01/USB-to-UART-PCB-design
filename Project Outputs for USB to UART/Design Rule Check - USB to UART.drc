@@ -1,0 +1,110 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\Public\Documents\Altium\USB to UART\USB to UART.PcbDoc
+Date     : 9/14/2024
+Time     : 4:24:39 PM
+
+Processing Rule : Clearance Constraint (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Track (0mil,0mil)(0mil,625mil) on Top Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (0mil,0mil)(1500.001mil,0mil) on Top Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (0mil,625mil)(1500.001mil,625mil) on Top Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (1500.001mil,0mil)(1500.001mil,625mil) on Top Layer Dead Copper - Net Not Assigned.
+Rule Violations :4
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=5mil) (Max=50mil) (Preferred=10mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=1mil) (Max=100mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (9.324mil < 10mil) Between Pad P1-Shell(89.056mil,401.082mil) on Multi-Layer And Via (105mil,480mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [9.324mil] / [Bottom Solder] Mask Sliver [9.324mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-1(913.189mil,381.496mil) on Top Layer And Pad U1-2(913.189mil,361.811mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-1(913.189mil,381.496mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-11(1010.63mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-10(990.945mil,225mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-11(1010.63mil,225mil) on Top Layer And Pad U1-12(1030.315mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-11(1010.63mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-12(1030.315mil,225mil) on Top Layer And Pad U1-13(1050mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-12(1030.315mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-13(1050mil,225mil) on Top Layer And Pad U1-14(1069.685mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-13(1050mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-14(1069.685mil,225mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-15(1108.071mil,263.386mil) on Top Layer And Pad U1-16(1108.071mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-15(1108.071mil,263.386mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-16(1108.071mil,283.071mil) on Top Layer And Pad U1-17(1108.071mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-16(1108.071mil,283.071mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-17(1108.071mil,302.756mil) on Top Layer And Pad U1-18(1108.071mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-17(1108.071mil,302.756mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-18(1108.071mil,322.441mil) on Top Layer And Pad U1-19(1108.071mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-18(1108.071mil,322.441mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-19(1108.071mil,342.126mil) on Top Layer And Pad U1-20(1108.071mil,361.811mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-19(1108.071mil,342.126mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-2(913.189mil,361.811mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-2(913.189mil,361.811mil) on Top Layer And Pad U1-3(913.189mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-20(1108.071mil,361.811mil) on Top Layer And Pad U1-21(1108.071mil,381.496mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-20(1108.071mil,361.811mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-21(1108.071mil,381.496mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-22(1069.685mil,419.882mil) on Top Layer And Pad U1-23(1050mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-22(1069.685mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-23(1050mil,419.882mil) on Top Layer And Pad U1-24(1030.315mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-23(1050mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-24(1030.315mil,419.882mil) on Top Layer And Pad U1-25(1010.63mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-24(1030.315mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-25(1010.63mil,419.882mil) on Top Layer And Pad U1-26(990.945mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-25(1010.63mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-26(990.945mil,419.882mil) on Top Layer And Pad U1-27(971.26mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-26(990.945mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-27(971.26mil,419.882mil) on Top Layer And Pad U1-28(951.575mil,419.882mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-27(971.26mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-28(951.575mil,419.882mil) on Top Layer And Pad U1-29(1010.63mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-3(913.189mil,342.126mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-4(913.189mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-5(913.189mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-6(913.189mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-7(913.189mil,263.386mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-8(951.575mil,225mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (9.126mil < 10mil) Between Pad U1-29(1010.63mil,322.441mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [9.126mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-3(913.189mil,342.126mil) on Top Layer And Pad U1-4(913.189mil,322.441mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-4(913.189mil,322.441mil) on Top Layer And Pad U1-5(913.189mil,302.756mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-5(913.189mil,302.756mil) on Top Layer And Pad U1-6(913.189mil,283.071mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-6(913.189mil,283.071mil) on Top Layer And Pad U1-7(913.189mil,263.386mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (3.811mil < 10mil) Between Pad U1-8(951.575mil,225mil) on Top Layer And Pad U1-9(971.26mil,225mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]
+Rule Violations :53
+
+Processing Rule : Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (9.843mil < 10mil) Between Pad P1-1(181.576mil,174.704mil) on Top Layer And Track (150.079mil,113.68mil)(150.079mil,135.334mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.843mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (9.844mil < 10mil) Between Pad P1-4(181.576mil,450.295mil) on Top Layer And Track (150.079mil,489.666mil)(150.079mil,511.319mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.844mil]
+Rule Violations :2
+
+Processing Rule : Silk to Silk (Clearance=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 59
+Waived Violations : 0
+Time Elapsed        : 00:00:00
